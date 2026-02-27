@@ -1,0 +1,8 @@
+<hibernate-mapping>
+<class name="ProjectEntity" table="project">
+<id name="projectid" column="project_id">
+<generator class="increment"/>
+</id>
+<property name="projectName" column="project_name"/>
+</class>
+</hibernate-mapping>

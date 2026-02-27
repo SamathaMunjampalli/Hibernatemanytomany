@@ -1,0 +1,16 @@
+<hibernate-mapping>
+<class name="EmployeeEntity" table="employee">
+<!--  Primary key mapping  -->
+<id name="empId" column="emp_id">
+<generator class="identity"/>
+</id>
+<!--  Basic properties  -->
+<property name="empName" column="emp_name"/>
+<property name="sal" column="sal"/>
+<!--  Many-to-many relationship with ProjectEntity  -->
+<set name="projects" table="employee_project" cascade="save-update" fetch="join" lazy="false">
+<key column="emp_id"/>
+<many-to-many class="ProjectEntity" column="project_id"/>
+</set>
+</class>
+</hibernate-mapping>
